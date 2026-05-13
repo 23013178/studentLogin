@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Lecturer Dashboard - Student Portal{% endblock %}
+
+{% block content %}
+<h2>Lecturer Dashboard</h2>
+<p class="text-muted">Your Staff ID: {{ current_user.lecturer_profile.staff_id }}</p>
+
+<div class="card">
+    <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">My Courses</h5>
+        <a href="{{ url_for('create_course') }}" class="btn btn-light btn-sm">Create New Course</a>
+    </div>
+    <div class="card-body">
+        {% if courses %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                        <th>Credits</th>
+                        <th>Enrolled Students</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ course.code }}</td>
+                        <td>{{ course.name }}</td>
+                        <td>{{ course.description[:50] }}...</td>
+                        <td>{{ course.credits }}</td>
+                        <td>{{ course.enrollments|length }}</td>
+                        <td>
+                            <a href="{{ url_for('course_students', course_id=course.id) }}" class="btn btn-sm btn-primary">Manage Students & Marks</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">You are not assigned to any courses yet. Create a new course or contact admin.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
