@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Admin - Create Course{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4>Create New Course</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="code" class="form-label">Course Code</label>
+                        <input type="text" class="form-control" id="code" name="code" required placeholder="e.g., CS501">
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Course Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required placeholder="e.g., Advanced Programming">
+                    </div>
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="credits" class="form-label">Credits</label>
+                        <input type="number" class="form-control" id="credits" name="credits" value="3" min="1" max="10">
+                    </div>
+                    <div class="mb-3">
+                        <label for="lecturer_id" class="form-label">Assign Lecturer (Optional)</label>
+                        <select class="form-select" id="lecturer_id" name="lecturer_id">
+                            <option value="">-- No Lecturer --</option>
+                            {% for lecturer in lecturers %}
+                                <option value="{{ lecturer.id }}">{{ lecturer.user.username }} ({{ lecturer.staff_id }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                    <a href="{{ url_for('admin_courses') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

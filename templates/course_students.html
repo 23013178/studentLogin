@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Course Students - Student Portal{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>{{ course.code }} - {{ course.name }}</h2>
+    <a href="{{ url_for('lecturer_courses') }}" class="btn btn-secondary">Back to Courses</a>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h5>Enrolled Students & Marks Allocation</h5>
+    </div>
+    <div class="card-body">
+        {% if enrollments %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Current Marks</th>
+                        <th>Allocate Marks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student.student_id }}</td>
+                        <td>{{ enrollment.student.user.username }}</td>
+                        <td>{{ enrollment.student.user.email }}</td>
+                        <td>
+                            {% if enrollment.marks is not none %}
+                                <span class="badge bg-success">{{ enrollment.marks }}</span>
+                            {% else %}
+                                <span class="badge bg-warning">Not graded</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('allocate_marks', enrollment_id=enrollment.id) }}" class="d-flex">
+                                <input type="number" name="marks" class="form-control form-control-sm me-2" 
+                                       placeholder="0-100" min="0" max="100" step="0.1" 
+                                       value="{{ enrollment.marks if enrollment.marks is not none else '' }}" required>
+                                <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted">No students enrolled in this course yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
